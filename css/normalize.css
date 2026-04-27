@@ -1,0 +1,126 @@
+/* ============================================
+   CYBERPLAY NZ - CUSTOM NORMALIZE
+   Уникальный сброс стилей для кибер-платформы
+   Без шаблонных ресетов, только необходимое
+   ============================================ */
+
+
+/* 1. Базовый сброс отступов и границ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 2. Убираем стандартные стили списков */
+
+ul,
+ol {
+    list-style: none;
+}
+
+
+/* 3. Убираем подчёркивание у ссылок и наследуем цвет */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* 4. Убираем рамку у изображений */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 0;
+}
+
+
+/* 5. Приводим к общему виду формы и кнопки */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+    background: transparent;
+}
+
+
+/* 6. Убираем стандартные маркеры у деталей */
+
+details>summary {
+    list-style: none;
+}
+
+details>summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* 7. Базовые настройки для body */
+
+body {
+    min-height: 100vh;
+    text-rendering: optimizeSpeed;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* 8. Убираем анимацию у пользователей, которые её отключили */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* 9. Для таблиц — стандартное схлопывание границ */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+
+/* 10. Убираем ползунок для скролла (оставляем системный) */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0c12;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00f0ff33;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00f0ff66;
+}

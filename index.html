@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPlay | Free Browser Games with Virtual Coins | New Zealand</title>
+    <meta name="description" content="Play free browser games instantly - no registration, no downloads. Earn virtual credits, compete with Kiwi players. 150+ games available in Aotearoa.">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- ПРЕЛОАДЕР -->
+    <div id="preloader">
+        <div class="loader-container">
+            <div class="cyber-loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <span class="loader-text">LOADING</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ШАПКА ==================== -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">🎮</span>
+                        <span class="logo-text">Cyber<span class="logo-accent">Play</span></span>
+                        <span class="logo-badge">.nz</span>
+                    </a>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#games-scroll">Games</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                        <li><a href="#tournament">Tournament</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="responsible-gaming.html">RG</a></li>
+                    </ul>
+                </nav>
+                <div class="wallet-info">
+                    <div class="credit-display">
+                        <i class="credit-icon">💰</i>
+                        <span class="credit-amount">2,480</span>
+                        <span class="credit-label">Credits</span>
+                    </div>
+                    <button class="btn-outline-small" id="dailyBonusBtn" aria-label="Claim daily bonus">🎁 Bonus</button>
+                </div>
+                <button class="mobile-menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==================== БЛОК 1: HERO + WIDGET ==================== -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-text-block">
+                        <div class="hero-tagline">
+                            <span class="tagline-dot"></span>
+                            <span>NO REGISTRATION • NO DOWNLOAD</span>
+                        </div>
+                        <h1 class="hero-main-title">Play for <span class="gradient-text">Credits</span><br>Compete for Glory</h1>
+                        <p class="hero-description">Instant browser gaming in Aotearoa. Earn virtual coins, dominate leaderboards, and claim weekly prizes — all without spending a cent.</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary" id="quickPlayBtn" aria-label="Play random game">⚡ Random Game</button>
+                            <div class="credit-countdown">
+                                <span>🔥 Daily bonus in</span>
+                                <span class="countdown-timer" id="bonusTimer">03:42:18</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-widget">
+                        <div class="live-stats-card">
+                            <div class="live-header">
+                                <span class="live-dot"></span>
+                                <span>LIVE • 2,847 online</span>
+                            </div>
+                            <div class="credit-speedometer">
+                                <div class="speedo-label">Earning rate today</div>
+                                <div class="speedo-bar">
+                                    <div class="speedo-fill" style="width: 68%"></div>
+                                </div>
+                                <div class="speedo-numbers">
+                                    <span>0</span>
+                                    <span>1,280 earned</span>
+                                    <span>2,500</span>
+                                </div>
+                            </div>
+                            <div class="active-challenge">
+                                <div class="challenge-icon">🏆</div>
+                                <div class="challenge-text">
+                                    <strong>Daily Streak</strong>
+                                    <span>Play 3 games → +200 credits</span>
+                                </div>
+                                <div class="challenge-progress">
+                                    <span>2/3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 2: ТОП ИГРОКИ ==================== -->
+        <section class="leaderboard-preview" id="leaderboard">
+            <div class="container">
+                <div class="section-badge">
+                    <span>✦ RANKINGS ✦</span>
+                </div>
+                <div class="leaderboard-grid">
+                    <div class="leaderboard-card gold">
+                        <div class="rank-number">#1</div>
+                        <div class="rank-avatar">⭐</div>
+                        <div class="rank-name">NexusKiwi</div>
+                        <div class="rank-credits">12,450 credits</div>
+                        <div class="rank-winrate">92% win rate</div>
+                    </div>
+                    <div class="leaderboard-card silver">
+                        <div class="rank-number">#2</div>
+                        <div class="rank-avatar">⚡</div>
+                        <div class="rank-name">CyberWizard</div>
+                        <div class="rank-credits">9,820 credits</div>
+                        <div class="rank-winrate">88% win rate</div>
+                    </div>
+                    <div class="leaderboard-card bronze">
+                        <div class="rank-number">#3</div>
+                        <div class="rank-avatar">🎯</div>
+                        <div class="rank-name">AucklandPro</div>
+                        <div class="rank-credits">7,340 credits</div>
+                        <div class="rank-winrate">85% win rate</div>
+                    </div>
+                    <div class="leaderboard-card challenger">
+                        <div class="rank-number">🏁</div>
+                        <div class="rank-name">You?</div>
+                        <div class="rank-credits">Play & climb</div>
+                        <button class="btn-outline-small" id="joinLeaderboardBtn" aria-label="Join leaderboard">Join leaderboard →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 3: ГОРИЗОНТАЛЬНЫЕ ИГРЫ ==================== -->
+        <section class="games-horizontal" id="games-scroll">
+            <div class="container">
+                <div class="games-horizontal-header">
+                    <div>
+                        <div class="section-badge left">🎮 ARCADE ROTATION</div>
+                        <h2 class="games-section-title">Trending <span class="gradient-text">right now</span></h2>
+                    </div>
+                    <div class="scroll-controls">
+                        <button class="scroll-btn scroll-left" id="scrollLeft" aria-label="Scroll left">←</button>
+                        <button class="scroll-btn scroll-right" id="scrollRight" aria-label="Scroll right">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="games-scroll-wrapper">
+                <div class="games-scroll-container" id="gamesScroll">
+                    <div class="game-horizontal-card">
+                        <div class="game-horizontal-img" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <span>⚔️</span>
+                        </div>
+                        <div class="game-horizontal-info">
+                            <h4>Dragon Clash</h4>
+                            <div class="game-reward-badge">+50 / win</div>
+                            <button class="btn-game-sm" aria-label="Play Dragon Clash">Play</button>
+                        </div>
+                    </div>
+                    <div class="game-horizontal-card">
+                        <div class="game-horizontal-img" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <span>🏎️</span>
+                        </div>
+                        <div class="game-horizontal-info">
+                            <h4>Neon Drift</h4>
+                            <div class="game-reward-badge">+35 / race</div>
+                            <button class="btn-game-sm" aria-label="Play Neon Drift">Play</button>
+                        </div>
+                    </div>
+                    <div class="game-horizontal-card featured">
+                        <div class="game-horizontal-img" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <span>🎯</span>
+                        </div>
+                        <div class="game-horizontal-info">
+                            <h4>Cyber Arena</h4>
+                            <div class="game-reward-badge">+75 / win</div>
+                            <button class="btn-game-sm" aria-label="Play Cyber Arena">Play</button>
+                        </div>
+                    </div>
+                    <div class="game-horizontal-card">
+                        <div class="game-horizontal-img" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <span>🧩</span>
+                        </div>
+                        <div class="game-horizontal-info">
+                            <h4>Puzzle Masters</h4>
+                            <div class="game-reward-badge">+20 / lvl</div>
+                            <button class="btn-game-sm" aria-label="Play Puzzle Masters">Play</button>
+                        </div>
+                    </div>
+                    <div class="game-horizontal-card">
+                        <div class="game-horizontal-img" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                            <span>👾</span>
+                        </div>
+                        <div class="game-horizontal-info">
+                            <h4>Space Invaders</h4>
+                            <div class="game-reward-badge">+30 / wave</div>
+                            <button class="btn-game-sm" aria-label="Play Space Invaders">Play</button>
+                        </div>
+                    </div>
+                    <div class="game-horizontal-card">
+                        <div class="game-horizontal-img" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                            <span>♠️</span>
+                        </div>
+                        <div class="game-horizontal-info">
+                            <h4>Card Clash</h4>
+                            <div class="game-reward-badge">+40 / duel</div>
+                            <button class="btn-game-sm" aria-label="Play Card Clash">Play</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="games-all-link">
+                    <button class="btn-outline" id="showAllGamesBtn" aria-label="Show all games">Browse all 150+ games →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 4: СТАТИСТИКА ==================== -->
+        <section class="stat-bubbles">
+            <div class="container">
+                <div class="stat-bubbles-grid">
+                    <div class="stat-bubble">
+                        <div class="bubble-ring">
+                            <span class="bubble-number">1.2M</span>
+                        </div>
+                        <p>Credits earned<br>this month</p>
+                    </div>
+                    <div class="stat-bubble">
+                        <div class="bubble-ring">
+                            <span class="bubble-number">89%</span>
+                        </div>
+                        <p>Players<br>return daily</p>
+                    </div>
+                    <div class="stat-bubble">
+                        <div class="bubble-ring">
+                            <span class="bubble-number">4.8</span>
+                        </div>
+                        <p>⭐ Platform<br>rating</p>
+                    </div>
+                    <div class="stat-bubble">
+                        <div class="bubble-ring">
+                            <span class="bubble-number">0$</span>
+                        </div>
+                        <p>Real money<br>required</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 5: ДОСТИЖЕНИЯ ==================== -->
+        <section class="achievements-showcase">
+            <div class="container">
+                <div class="achievements-header">
+                    <div class="section-badge">🏅 UNLOCK ACHIEVEMENTS</div>
+                    <h2 class="section-title">Your <span class="gradient-text">progress</span> matters</h2>
+                </div>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-name">Weekly Warrior</div>
+                        <div class="achievement-desc">Play 7 days in a row</div>
+                        <div class="achievement-progress"><span>5/7</span> days</div>
+                    </div>
+                    <div class="achievement-card unlocked">
+                        <div class="achievement-icon">⚔️</div>
+                        <div class="achievement-name">First Blood</div>
+                        <div class="achievement-desc">Win your first match</div>
+                        <div class="achievement-badge">✓ UNLOCKED</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🪙</div>
+                        <div class="achievement-name">Credit Hoarder</div>
+                        <div class="achievement-desc">Reach 5,000 credits</div>
+                        <div class="achievement-progress"><span>2,480/5,000</span></div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-name">Sharpshooter</div>
+                        <div class="achievement-desc">100 perfect wins</div>
+                        <div class="achievement-progress"><span>43/100</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 6: ТУРНИР ==================== -->
+        <section class="tournament-spotlight" id="tournament">
+            <div class="container">
+                <div class="tournament-card">
+                    <div class="tournament-left">
+                        <div class="tournament-badge">🔥 WEEKLY TOURNAMENT</div>
+                        <h2>Auckland Cyber Cup</h2>
+                        <p>Prize pool: <span class="prize-amount">50,000 CREDITS</span></p>
+                        <div class="tournament-details">
+                            <div class="detail-item">📅 Starts: Friday, 8PM NZT</div>
+                            <div class="detail-item">👥 342 registered</div>
+                            <div class="detail-item">🏆 1st place: 25,000 credits</div>
+                        </div>
+                        <button class="btn-primary" id="registerTournamentBtn" aria-label="Register for tournament">Register for free →</button>
+                    </div>
+                    <div class="tournament-right">
+                        <div class="countdown-box">
+                            <div class="countdown-label">Tournament starts in</div>
+                            <div class="countdown-digits" id="tournamentCountdown">
+                                <span>02</span>:<span>14</span>:<span>23</span>:<span>45</span>
+                            </div>
+                            <div class="countdown-units">
+                                <span>Days</span><span>Hrs</span><span>Min</span><span>Sec</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 7: FAQ ==================== -->
+        <section class="faq-section" id="help">
+            <div class="container">
+                <div class="faq-wrapper">
+                    <div class="faq-left">
+                        <div class="section-header left-aligned">
+                            <span class="section-tag">❓ FAQ</span>
+                            <h2 class="section-title">Frequently Asked Questions</h2>
+                            <p>Everything about credits, games, and safety</p>
+                        </div>
+                    </div>
+                    <div class="faq-right">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>No registration? Really?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">Really! Click any game and play instantly. We don't require accounts or emails.</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I earn virtual credits?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">Win matches, claim daily bonuses, participate in tournaments, and invite friends.</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>Is CyberPlay safe to use?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">Absolutely. We use secure protocols, minimal data collection, and hold a gaming licence in New Zealand.</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>Can I convert credits to real money?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">Credits are virtual currency for in-game purchases and tournaments only. However, we run regular prize draws for real rewards.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 8: ЯВНЫЕ КОНТАКТЫ ==================== -->
+        <section class="explicit-contacts">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">📞 CONTACT US</span>
+                    <h2 class="section-title">Get in <span class="gradient-text">touch</span></h2>
+                    <p class="section-subtitle">We're here to help 24/7 — reach out anytime</p>
+                </div>
+                <div class="contacts-grid-explicit">
+                    <div class="contact-card-explicit">
+                        <div class="contact-icon-circle">📧</div>
+                        <h3>Email Support</h3>
+                        <p>support@cyberplay.co.nz</p>
+                        <small>Response within 4 hours</small>
+                    </div>
+                    <div class="contact-card-explicit">
+                        <div class="contact-icon-circle">💬</div>
+                        <h3>Live Chat</h3>
+                        <p>Chat with our team</p>
+                        <small>Average 2 min response</small>
+                        <button class="btn-outline-small" id="liveChatBtn" aria-label="Start live chat">Start chat →</button>
+                    </div>
+                    <div class="contact-card-explicit">
+                        <div class="contact-icon-circle">📞</div>
+                        <h3>Phone</h3>
+                        <p>+64 9 889 2341</p>
+                        <small>Mon-Fri, 9am-6pm NZT</small>
+                    </div>
+                    <div class="contact-card-explicit">
+                        <div class="contact-icon-circle">📍</div>
+                        <h3>Visit Us</h3>
+                        <p>48 Queen Street, Auckland CBD</p>
+                        <small>1010, New Zealand</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 9: НОВОСТНАЯ ПОДПИСКА ==================== -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-card">
+                    <div class="newsletter-icon">📬</div>
+                    <h3>Subscribe to <span class="gradient-text">CyberPlay Weekly</span></h3>
+                    <p>Get updates on new games, tournaments, and exclusive credit bonuses!</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" id="newsletterEmail" placeholder="Your email address" required aria-label="Email address">
+                            <button type="submit" class="btn-primary" aria-label="Subscribe to newsletter">Subscribe →</button>
+                        </div>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletterConsent" required>
+                            <span>I agree to receive gaming news and special offers</span>
+                        </label>
+                    </form>
+                    <small>No spam. Unsubscribe anytime. We respect your privacy.</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК 10: ПАРТНЁРЫ И ЛИЦЕНЗИИ ==================== -->
+        <section class="trust-section">
+            <div class="container">
+                <div class="trust-header">
+                    <span class="section-tag">🔒 TRUST & SAFETY</span>
+                    <h3>Licensed & <span class="gradient-text">Regulated</span></h3>
+                </div>
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <div class="badge-icon">🎲</div>
+                        <span>NZ Gaming Licence</span>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="badge-icon">🛡️</div>
+                        <span>Responsible Gaming</span>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="badge-icon">🔒</div>
+                        <span>SSL Secure</span>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="badge-icon">⭐</div>
+                        <span>4.8/5 Rating</span>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="badge-icon">💰</div>
+                        <span>No Real Money</span>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="badge-icon">🇳🇿</div>
+                        <span>NZ Owned</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== ПОДВАЛ ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-unique">
+                <div class="footer-col">
+                    <div class="logo">🎮 CyberPlay.nz</div>
+                    <p>Free browser games for Aotearoa</p>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-legal">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Use</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                        <a href="responsible-gaming.html">Responsible Gaming</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-social">
+                        <span>Discord</span>
+                        <span>Twitter</span>
+                        <span>Twitch</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2025 CyberPlay Entertainment Ltd. All rights reserved. Auckland, New Zealand. Play responsibly.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- КНОПКА НАВЕРХ -->
+    <button id="scrollToTop" class="scroll-top" aria-label="Scroll to top">
+        <span>↑</span>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
