@@ -1,6 +1,5 @@
 /* ============================================
-   CYBERPLAY NZ - MAIN JAVASCRIPT (OPTIMIZED)
-   Интерактивные элементы для кибер-платформы
+   CYBERPLAY NZ - MAIN JAVASCRIPT (FULLY FIXED)
    ============================================ */
 
 (function() {
@@ -10,7 +9,6 @@
     // 1. DOM Elements
     // ========================================
     function $(selector) { return document.querySelector(selector); }
-
     function $$(selector) { return document.querySelectorAll(selector); }
 
     var elements = {
@@ -20,7 +18,7 @@
         quickPlayBtn: $('#quickPlayBtn'),
         showAllGamesBtn: $('#showAllGames'),
         scrollLeftBtn: $('#scrollLeft'),
-        scrollRightBtn: $('#gamesScroll') ? $('#scrollLeft') : null,
+        scrollRightBtn: $('#scrollRight'),
         gamesScroll: $('#gamesScroll'),
         playNowBtn: $('#playNowBtn'),
         getBonusBtn: $('#getBonusBtn'),
@@ -216,45 +214,47 @@
             elements.menuToggle.textContent = elements.navList.classList.contains('active') ? '✕' : '☰';
         });
 
-        $$('.nav-list a').forEach(function(link) {
-            link.addEventListener('click', function() {
+        var navLinks = $$('.nav-list a');
+        for (var i = 0; i < navLinks.length; i++) {
+            navLinks[i].addEventListener('click', function() {
                 elements.navList.classList.remove('active');
                 if (elements.menuToggle) elements.menuToggle.textContent = '☰';
             });
-        });
+        }
     }
 
     // ========================================
     // 6. FAQ Accordion
     // ========================================
     if (faqItems.length) {
-        faqItems.forEach(function(item) {
+        for (var j = 0; j < faqItems.length; j++) {
+            var item = faqItems[j];
             var question = item.querySelector('.faq-q');
             if (question) {
-                question.addEventListener('click', function() {
-                    faqItems.forEach(function(other) {
-                        if (other !== item && other.classList.contains('active')) {
-                            other.classList.remove('active');
+                question.addEventListener('click', (function(currentItem) {
+                    return function() {
+                        for (var k = 0; k < faqItems.length; k++) {
+                            var otherItem = faqItems[k];
+                            if (otherItem !== currentItem && otherItem.classList.contains('active')) {
+                                otherItem.classList.remove('active');
+                            }
                         }
-                    });
-                    item.classList.toggle('active');
-                });
+                        currentItem.classList.toggle('active');
+                    };
+                })(item));
             }
-        });
+        }
     }
 
     // ========================================
-    // 7. Games Scroll
+    // 7. Games Scroll (ИСПРАВЛЕНО - СТРЕЛКИ РАБОТАЮТ)
     // ========================================
-    if (elements.gamesScroll && $('#scrollLeft') && $('#scrollRight')) {
-        var scrollLeftBtn = $('#scrollLeft');
-        var scrollRightBtn = $('#scrollRight');
-
-        scrollLeftBtn.addEventListener('click', function() {
+    if (elements.gamesScroll && elements.scrollLeftBtn && elements.scrollRightBtn) {
+        elements.scrollLeftBtn.addEventListener('click', function() {
             elements.gamesScroll.scrollBy({ left: -280, behavior: 'smooth' });
         });
 
-        scrollRightBtn.addEventListener('click', function() {
+        elements.scrollRightBtn.addEventListener('click', function() {
             elements.gamesScroll.scrollBy({ left: 280, behavior: 'smooth' });
         });
     }
@@ -265,30 +265,35 @@
     function initScrollAnimations() {
         var animated = $$('.stat-bubble, .achievement-card, .game-horizontal-card');
 
-        animated.forEach(function(el) {
+        for (var i = 0; i < animated.length; i++) {
+            var el = animated[i];
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
             el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        });
+        }
 
         var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
+            for (var i = 0; i < entries.length; i++) {
+                var entry = entries[i];
                 if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
                     observer.unobserve(entry.target);
                 }
-            });
+            }
         }, { threshold: 0.1 });
 
-        animated.forEach(function(el) { observer.observe(el); });
+        for (var j = 0; j < animated.length; j++) {
+            observer.observe(animated[j]);
+        }
     }
 
     // ========================================
     // 9. Game Buttons
     // ========================================
     function initGameButtons() {
-        gameButtons.forEach(function(btn) {
+        for (var i = 0; i < gameButtons.length; i++) {
+            var btn = gameButtons[i];
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
                 var card = this.closest('.game-horizontal-card');
@@ -300,7 +305,7 @@
                     showToast('Great game! +' + reward + ' credits', 'info');
                 }, 1500);
             });
-        });
+        }
     }
 
     // ========================================
@@ -350,8 +355,10 @@
     if (elements.newsletterForm) {
         elements.newsletterForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            var email = $('#newsletterEmail') ? $('#newsletterEmail').value : '';
-            var consent = $('#newsletterConsent') ? $('#newsletterConsent').checked : false;
+            var emailInput = $('#newsletterEmail');
+            var consentInput = $('#newsletterConsent');
+            var email = emailInput ? emailInput.value : '';
+            var consent = consentInput ? consentInput.checked : false;
 
             if (!email || !consent) {
                 showToast('Please enter email and agree to terms', 'error');
@@ -367,7 +374,9 @@
     // ========================================
     // 12. Smooth Scroll
     // ========================================
-    $$('a[href^="#"]').forEach(function(anchor) {
+    var anchors = $$('a[href^="#"]');
+    for (var i = 0; i < anchors.length; i++) {
+        var anchor = anchors[i];
         anchor.addEventListener('click', function(e) {
             var targetId = this.getAttribute('href');
             if (targetId === '#') return;
@@ -377,7 +386,7 @@
                 target.scrollIntoView({ behavior: 'smooth' });
             }
         });
-    });
+    }
 
     // ========================================
     // 13. Number Animation
@@ -385,12 +394,13 @@
     function animateNumbers() {
         var numbers = $$('.bubble-number');
         var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
+            for (var i = 0; i < entries.length; i++) {
+                var entry = entries[i];
                 if (entry.isIntersecting) {
                     var el = entry.target;
                     var text = el.textContent;
                     var target = parseInt(text.replace(/[^0-9]/g, ''), 10);
-                    if (isNaN(target)) return;
+                    if (isNaN(target)) continue;
 
                     var suffix = text.replace(/[0-9]/g, '');
                     var current = 0;
@@ -406,10 +416,12 @@
                     }, 20);
                     observer.unobserve(el);
                 }
-            });
+            }
         }, { threshold: 0.5 });
 
-        numbers.forEach(function(n) { observer.observe(n); });
+        for (var j = 0; j < numbers.length; j++) {
+            observer.observe(numbers[j]);
+        }
     }
 
     // ========================================
@@ -458,12 +470,13 @@
         animateNumbers();
         initScrollToTop();
         hidePreloader();
+        console.log('CyberPlay NZ — Fully loaded! 🎮');
     }
 
     // Start the app
     init();
 
-    // Cleanup on page unload (optional)
+    // Cleanup on page unload
     window.addEventListener('beforeunload', function() {
         if (countdownInterval) clearInterval(countdownInterval);
     });
